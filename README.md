@@ -64,8 +64,9 @@ updates.
 
 ## Limits
 
-- **Proof is thin.** See [examples/](examples/README.md): three briefs, one run
-  each, without the direction pick, the floor audit or the juror.
+- **Proof is thin.** See [examples/](examples/README.md): three pairs, one run
+  each, without the direction pick or the review steps. The review steps ran once,
+  on a separate page, and nobody measured what their findings improve.
 - **Triggering is untested.** The description is written not to fire on small
   fixes, backend work or charts; nobody has measured that.
 - **It is large.** The entry file is about 1,000 words, all rule files together

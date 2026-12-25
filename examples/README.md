@@ -66,6 +66,22 @@ skill states, so it favours the skill by design. Neither arm ran it while buildi
 - The judgements above come from the session that prepared this release. They are
   not blind and not from a user.
 
+## One run from the installed plugin, with the review steps
+
+After a clean install from a clone, the command line brief was built once more,
+then checked by the two shipped agents. Nothing was fixed afterwards, so this
+shows what the review steps find, not what they improve.
+
+![Page built from the installed plugin](installed-run/desktop.png)
+
+- [Floor audit](installed-run/floor-audit.md): most floors pass, six kinds of
+  failure, among them a hero taller than the phone screen and misaligned rows.
+- [Juror](installed-run/juror.md): "needs work". It found no link to the source
+  code and a code block cut off on the phone.
+- [iPhone edge check](installed-run/edge-check.txt): pass.
+
+Both agents found real problems in a page the skill had just built.
+
 ## Files
 
 | Path | Content |

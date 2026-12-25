@@ -47,7 +47,8 @@ line, never guess it from the page.
    `browser_resize` (1440x900, then 390x844), `browser_navigate` to the URL,
    then run every measurement below in one `browser_evaluate` script and
    return the raw values as JSON. Close the browser at the end.
-4. Run a script against the live DOM and measure each hard floor:
+4. Run a script against the live DOM and measure each hard floor. A floor that
+   depends on a `HERO ANCHOR` line that is missing is NOT MEASURABLE:
    - contrast ratios: body text, placeholder text, button text on button
      background, form fields on section background (body and placeholder at
      least 4.5:1, large text at least 3:1)
@@ -138,7 +139,7 @@ line, never guess it from the page.
      `<span style="display:inline-block;width:0;height:0">` as the span's
      first child, read the probe's bottom as the baseline, then undo both.
      Baselines in a row must agree within 2px. Name up to 10 offending rows
-     with both values.
+     with both values. A viewport without any such row is NOT APPLICABLE.
    - section spacing: for each pair of consecutive sections, the gap is the
      top of the next section's first content box minus the bottom of this
      section's last content box. A content box is a non-empty text line
@@ -190,6 +191,7 @@ line, never guess it from the page.
 5. For a `site`, run the iPhone edge floor with Bash, on the built site folder
    or the URL you were given:
    `python3 <skill folder>/scripts/edge_check.py <target>`.
+   It needs `pip install playwright`; set `CHROME` to use another Chromium binary.
    Exit 0 is PASS, exit 1 FAIL (copy the failing pages and their lines under
    failures), exit 2 NOT MEASURABLE with the printed reason. It becomes
    DELIBERATE only with a `- STRUCTURAL |` line as for the hero lower bound.
