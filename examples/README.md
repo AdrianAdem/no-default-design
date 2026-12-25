@@ -41,6 +41,18 @@ skill splits the greenhouse into two jobs and says "3 places need water"; the
 brief has two places. The plain run's large yellow answer is arguably easier to
 read in bright sun.
 
+### The same screen, one revision each
+
+Both first screens were then revised once. The run with the skill got the juror's
+verdict and the floor audit ([review](3-allotment-app/with-skill-revised/review-given.md)).
+The run without got a screenshot and the sentence that the client does not like it.
+
+![Both app screens after one revision](pairs/3-allotment-app-revised.png)
+
+**Both got much better, and about equally.** Both turned the list into a plan of
+the plot. The plain revision is arguably easier to read: yellow means water it.
+So on this brief the gain came from looking again, not from the skill.
+
 ## The skill's own iPhone edge check
 
 `scripts/edge_check.py` from the skill, run on all six pages. It tests a rule the
@@ -54,7 +66,7 @@ skill states, so it favours the skill by design. Neither arm ran it while buildi
 
 ## What this does not show
 
-- **The main mechanisms of the skill were not used.** The runs could not write
+- **The main mechanisms of the skill were not used in the first runs.** They could not write
   files or start other agents. Nobody picked a direction, and there was no scripted
   floor audit, no screenshot-only juror and no revision round. This compares the
   written rules in a single pass, nothing more.
@@ -90,6 +102,7 @@ Both agents found real problems in a page the skill had just built.
 | `prompt.md` | the exact prompt, including the extra paragraph |
 | `<brief>/<arm>/output.md` | the raw final report of the run |
 | `<brief>/<arm>/page.html` | the HTML block from that report, unchanged |
+| `3-allotment-app/*-revised/` | the one revision of each app screen |
 | `<brief>/<arm>/*.png` | screenshots at 1440×900 and 390×844, first screen and full page |
 | `render.py` | how the screenshots were made |
 
