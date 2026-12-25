@@ -12,7 +12,7 @@
 
 <br>
 
-<a href="#does-it-work">Does it work</a> &nbsp; · &nbsp; <a href="#install">Get started</a> &nbsp; · &nbsp; <a href="#license">License</a>
+<a href="#sites-built-with-it">Sites</a> &nbsp; · &nbsp; <a href="#install">Get started</a> &nbsp; · &nbsp; <a href="#license">License</a>
 
 <br><br>
 
@@ -24,19 +24,27 @@ screenshots alone.
 
 <br>
 
-## Does it work
+## Sites built with it
 
-Two fictional briefs, each built once without and once with the skill:
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://seatwarden.latentdev.de"><img src="docs/sites/seatwarden.jpg" alt="Home page of SeatWarden"/></a><br><a href="https://seatwarden.latentdev.de"><b>SeatWarden</b></a>, a Jira app for unused seats</td>
+<td width="50%" valign="top"><a href="https://pagesteward.latentdev.de"><img src="docs/sites/pagesteward.jpg" alt="Home page of PageSteward"/></a><br><a href="https://pagesteward.latentdev.de"><b>PageSteward</b></a>, a Confluence app for stale pages</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://latentwebdesign.com/demos/wye-main/"><img src="docs/sites/wye-main.jpg" alt="Home page of Wye &amp; Main Plumbing"/></a><br><a href="https://latentwebdesign.com/demos/wye-main/"><b>Wye &amp; Main Plumbing</b></a>, drain and sewer cleaning (demo)</td>
+<td width="50%" valign="top"><a href="https://latentwebdesign.com/demos/quarter-section/"><img src="docs/sites/quarter-section.jpg" alt="Home page of Quarter Section"/></a><br><a href="https://latentwebdesign.com/demos/quarter-section/"><b>Quarter Section</b></a>, heating and air (demo)</td>
+</tr>
+</table>
 
-![Bike repair workshop, without and with the skill](examples/pairs/1-bike-workshop.png)
-![Command line tool, without and with the skill](examples/pairs/2-cli-tool.png)
+Click a picture to open the live page. SeatWarden and PageSteward are the
+maintainer's own products. Wye &amp; Main and Quarter Section are invented
+businesses on demo sites by [Latent](https://latentwebdesign.com/industries),
+the maintainer's studio. All four were built with the private predecessor of
+this skill, over several rounds with the maintainer's feedback, not in one pass.
 
-**Read this before you install:** in that single-pass test the pages with the
-skill were not clearly more distinctive. On one brief the plain page was better.
-No test ran the direction pick or the review steps on these pages. What did
-differ: the skill's iPhone edge check failed both plain pages and passed both
-pages built with the skill. The full, unflattering reading is in
-[examples/](examples/README.md).
+A one-pass test of the skill on two briefs did **not** show clearly more
+distinctive pages: see [examples/](examples/README.md).
 
 <br>
 
