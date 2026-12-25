@@ -1,8 +1,30 @@
-# No Default Design
+<div align="center">
+
+<img src="docs/hero.png" alt="no default design: a generic gradient landing page, crossed out in red" width="100%"/>
+
+<br>
+
+### Four directions before any code. Then the page is measured and reviewed.
+
+<br>
+
+<a href="#install"><img src="https://img.shields.io/badge/Agent%20skill-Claude%20Code-E2321B?logo=anthropic&logoColor=white&style=for-the-badge" alt="Agent skill: Claude Code"/></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1F8A55?style=for-the-badge" alt="License: MIT"/></a> <a href="#what-it-does"><img src="https://img.shields.io/badge/Includes-Edge%20check%20%2B%202%20reviewers-B86500?style=for-the-badge" alt="Includes: Edge check + 2 reviewers"/></a> <a href="https://github.com/AdrianAdem/no-default-design"><img src="https://img.shields.io/badge/Source-GitHub-3D63DD?logo=github&logoColor=white&style=for-the-badge" alt="Source: GitHub"/></a>
+
+<br>
+
+<a href="#does-it-work">Does it work</a> &nbsp; · &nbsp; <a href="#install">Get started</a> &nbsp; · &nbsp; <a href="#license">License</a>
+
+<br><br>
+
+</div>
 
 For people who have Claude build real websites: you pick one of four directions
 before any code exists, and the finished page is measured and then judged from
 screenshots alone.
+
+<br>
+
+## Does it work
 
 Two fictional briefs, each built once without and once with the skill:
 
@@ -11,8 +33,12 @@ Two fictional briefs, each built once without and once with the skill:
 
 **Read this before you install:** in that single-pass test the pages with the
 skill were not clearly more distinctive. On one brief the plain page was better.
-No test ran the direction pick or the review steps on these pages. The full,
-unflattering reading is in [examples/](examples/README.md).
+No test ran the direction pick or the review steps on these pages. What did
+differ: the skill's iPhone edge check failed both plain pages and passed both
+pages built with the skill. The full, unflattering reading is in
+[examples/](examples/README.md).
+
+<br>
 
 ## What it does
 
@@ -32,6 +58,8 @@ unflattering reading is in [examples/](examples/README.md).
 How this differs from Anthropic's `frontend-design` skill:
 [docs/comparison.md](docs/comparison.md).
 
+<br>
+
 ## Install
 
     claude plugin install no-default-design --marketplace AdrianAdem/no-default-design
@@ -43,9 +71,29 @@ That needs Claude Code 2.1.275 or later. On older versions:
 
 To update later: `claude plugin update no-default-design@no-default-design`.
 
+**Codex and Cursor:**
+
+    npx skills@latest add AdrianAdem/no-default-design -g -a codex -a cursor
+
+This copies the skill to `~/.agents/skills/`. The two review agents are part of
+the Claude Code plugin only, and nobody has run the skill in Codex or Cursor yet.
+
+**By hand:**
+
+    git clone https://github.com/AdrianAdem/no-default-design.git
+    mkdir -p ~/.claude/skills ~/.claude/agents
+    cp -r no-default-design/no-default-design/skills/no-default-design ~/.claude/skills/
+    cp no-default-design/no-default-design/agents/*.md ~/.claude/agents/
+
+**Without a skill mechanism:** run
+`python3 scripts/build_system_prompt.py -o system-prompt.md` in the skill folder
+and use that file as the system prompt.
+
 For the review steps you also need Python 3.9 or newer with Playwright
 (`pip install playwright && python -m playwright install chromium`), or a
 Playwright MCP server.
+
+<br>
 
 ## Use
 
@@ -59,6 +107,8 @@ for your pick. For a review, ask: `Why does this page look generic?`
 It writes its working files (`SUBJECT.md`, `TOKENS.md`, `DECISIONS.md`,
 `FEEDBACK.md`, `audit/`) into your project, so your choices and criticism survive
 updates.
+
+<br>
 
 ## Limits
 
@@ -74,8 +124,10 @@ updates.
   websites; [rules/sources.md](no-default-design/skills/no-default-design/rules/sources.md)
   says which rules have a source. Legal notes are about Germany and are not legal
   advice.
-- **Claude Code only so far.** Other agents are untested.
+- **Run only in Claude Code.** For other agents only the file install is tested.
 - **Chromium only.** Nothing here replaces a look in Safari on a real iPhone.
+
+<br>
 
 ## Layout
 
@@ -92,13 +144,13 @@ updates.
     examples/                            with/without runs, raw output
     tools/check_repo.py                  structure check, also run in CI
 
-For a platform without skills,
-`python scripts/build_system_prompt.py -o system-prompt.md` (run in the skill
-folder) puts everything into one file.
+<br>
 
 ## Contributing
 
 A new style or industry is one new file. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<br>
 
 ## License
 
