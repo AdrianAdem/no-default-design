@@ -1,13 +1,17 @@
 # With and without the skill
 
-Three fictional briefs, each built twice with the same model (Claude Sonnet 5.6)
+Two fictional briefs, each built twice with the same model (Claude Sonnet 5.6)
 and the same prompt. The "with" run got one extra paragraph that told it to read
 the skill first. One run per arm, no retries, nothing picked or edited by hand.
 
 **Short version: in this test the skill did not clearly make pages more
 distinctive.** It did better on the iPhone edge rule and avoided two layout bugs.
-On one brief the plain run had the better page, and the run with the skill made a
-content mistake on another.
+On one brief the plain run had the better page.
+
+A third brief, a phone app screen, was run too and then removed because the
+maintainer did not like how it looked. There the run with the skill had a slight
+edge and made a content mistake, both versions failed the edge check, and one
+revision each improved both about equally.
 
 ## 1. Bike repair workshop
 
@@ -30,39 +34,15 @@ The plain run has a CSS specificity bug that removes the padding between its
 sections, so headings touch the rules above them. Both picked the same display
 font.
 
-## 3. Allotment watering app
-
-![Without and with the skill, phone screen](pairs/3-allotment-app.png)
-
-**Slight gain, one mistake.** The run with the skill draws the jobs as plant
-labels, which belongs to this subject, and everything fits on one screen. In the
-plain run the "next turn" block is cut off by the button bar. But the run with the
-skill splits the greenhouse into two jobs and says "3 places need water"; the
-brief has two places. The plain run's large yellow answer is arguably easier to
-read in bright sun.
-
-### The same screen, one revision each
-
-Both first screens were then revised once. The run with the skill got the juror's
-verdict and the floor audit ([review](3-allotment-app/with-skill-revised/review-given.md)).
-The run without got a screenshot and the sentence that the client does not like it.
-
-![Both app screens after one revision](pairs/3-allotment-app-revised.png)
-
-**Both got much better, and about equally.** Both turned the list into a plan of
-the plot. The plain revision is arguably easier to read: yellow means water it.
-So on this brief the gain came from looking again, not from the skill.
-
 ## The skill's own iPhone edge check
 
-`scripts/edge_check.py` from the skill, run on all six pages. It tests a rule the
+`scripts/edge_check.py` from the skill, run on all four pages. It tests a rule the
 skill states, so it favours the skill by design. Neither arm ran it while building.
 
 | Brief | Without | With |
 |---|---|---|
 | Bike workshop | fail | pass |
 | Command line tool | fail | pass |
-| Allotment app | fail | fail |
 
 ## What this does not show
 
@@ -98,11 +78,10 @@ Both agents found real problems in a page the skill had just built.
 
 | Path | Content |
 |---|---|
-| `briefs/` | the three briefs |
+| `briefs/` | the two briefs |
 | `prompt.md` | the exact prompt, including the extra paragraph |
 | `<brief>/<arm>/output.md` | the raw final report of the run |
 | `<brief>/<arm>/page.html` | the HTML block from that report, unchanged |
-| `3-allotment-app/*-revised/` | the one revision of each app screen |
 | `<brief>/<arm>/*.png` | screenshots at 1440×900 and 390×844, first screen and full page |
 | `render.py` | how the screenshots were made |
 

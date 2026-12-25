@@ -11,4 +11,4 @@ First public version.
   review screenshots, `scripts/build_system_prompt.py` for platforms without
   skills.
 - Styles and industries as single files with templates.
-- Three briefs built with and without the skill in `examples/`.
+- Two briefs built with and without the skill in `examples/`.

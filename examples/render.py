@@ -26,7 +26,6 @@ HERE = Path(__file__).resolve().parent
 NOW = datetime.datetime(2026, 10, 14, 9, 30, tzinfo=datetime.timezone.utc)
 DESKTOP = {"width": 1440, "height": 900}
 PHONE = {"width": 390, "height": 844}
-PHONE_ONLY = {"3-allotment-app"}
 
 
 def font_css(fonts_dir, names):
@@ -89,8 +88,7 @@ def main():
             copy = Path(tmp) / f"{brief}-{arm}" / "index.html"
             copy.parent.mkdir()
             copy.write_text(with_fonts(fonts_dir, page_file))
-            if brief not in PHONE_ONLY:
-                shoot(browser, copy, page_file.parent, "desktop", DESKTOP, False)
+            shoot(browser, copy, page_file.parent, "desktop", DESKTOP, False)
             shoot(browser, copy, page_file.parent, "phone", PHONE, True)
         browser.close()
 

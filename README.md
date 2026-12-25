@@ -5,17 +5,15 @@ shipping: you pick one of four directions before any code exists, and the
 finished page is measured in a headless browser and then judged by a reviewer
 that sees only screenshots.
 
-Three fictional briefs, each built once without and once with the skill:
+Two fictional briefs, each built once without and once with the skill:
 
 ![Bike repair workshop, without and with the skill](examples/pairs/1-bike-workshop.png)
 ![Command line tool, without and with the skill](examples/pairs/2-cli-tool.png)
-![Allotment watering app, both after one revision](examples/pairs/3-allotment-app-revised.png)
 
 **Read this before you install:** in that single-pass test the pages with the
 skill were not clearly more distinctive. On one brief the plain page was better.
-The app screens are shown after one revision each, and both improved about as
-much. No test ran the direction pick. The full, unflattering reading is in
-[examples/](examples/README.md).
+No test ran the direction pick or the review steps on these pages. The full,
+unflattering reading is in [examples/](examples/README.md).
 
 ## What it does
 
@@ -65,9 +63,9 @@ updates.
 
 ## Limits
 
-- **Proof is thin.** See [examples/](examples/README.md): three pairs, one run
+- **Proof is thin.** See [examples/](examples/README.md): two pairs, one run
   each, never with the direction pick. The review steps led to a revision once, on
-  the app screen, where a plain second attempt gained about as much.
+  a third screen since removed, where a plain second attempt gained about as much.
 - **Triggering is untested.** The description is written not to fire on small
   fixes, backend work or charts; nobody has measured that.
 - **It is large.** The entry file is about 1,000 words, all rule files together
