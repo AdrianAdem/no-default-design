@@ -1,0 +1,25 @@
+# UI metadata, invocation policy and tool dependencies for ChatGPT and Codex.
+# Claude ignores this file; it reads SKILL.md frontmatter only.
+interface:
+  display_name: "No Default Design"
+  short_description: "Web and app UI that could not be mistaken for template work"
+  brand_color: "#1A1A1A"
+  default_prompt: "Use the no-default-design skill. Start with the subject block."
+
+policy:
+  # The failure this skill exists to prevent is a build that starts before the
+  # four directions exist, and that happens when nobody remembers to invoke it.
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    # Both are optional. The skill has stated fallbacks for each, and it must
+    # say out loud when one is missing rather than silently skipping the step.
+    - type: "mcp"
+      value: "playwright"
+      description: "Renders the page for the floor audit and the juror screenshots. Without it the audit falls back to a static review and the juror cannot run."
+      transport: "streamable_http"
+    - type: "mcp"
+      value: "imageGeneration"
+      description: "Generates an image only when neither a client photo nor a searched stock photo qualifies (rules/photos.md). Without it, keep searching for a stock photo."
+      transport: "streamable_http"
