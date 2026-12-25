@@ -1,9 +1,8 @@
 # No Default Design
 
-A design skill for Claude Code that keeps the first plausible design from
-shipping: you pick one of four directions before any code exists, and the
-finished page is measured in a headless browser and then judged by a reviewer
-that sees only screenshots.
+For people who have Claude build real websites: you pick one of four directions
+before any code exists, and the finished page is measured and then judged from
+screenshots alone.
 
 Two fictional briefs, each built once without and once with the skill:
 
