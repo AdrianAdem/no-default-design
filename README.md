@@ -12,7 +12,7 @@
 
 <br>
 
-<a href="#sites-built-with-it">Sites</a> &nbsp; · &nbsp; <a href="#install">Get started</a> &nbsp; · &nbsp; <a href="#license">License</a>
+<a href="#sites-built-with-its-predecessor">Sites</a> &nbsp; · &nbsp; <a href="#install">Get started</a> &nbsp; · &nbsp; <a href="#license">License</a>
 
 <br><br>
 
@@ -24,15 +24,15 @@ screenshots alone.
 
 <br>
 
-## Sites built with it
+## Sites built with its predecessor
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://seatwarden.latentdev.de"><img src="docs/sites/seatwarden.jpg" alt="Home page of SeatWarden"/></a><br><a href="https://seatwarden.latentdev.de"><b>SeatWarden</b></a>, a Jira app for unused seats</td>
+<td width="50%" valign="top"><a href="https://latentwebdesign.com/demos/wye-main/"><img src="docs/sites/wye-main.jpg" alt="Home page of Wye &amp; Main Plumbing"/></a><br><a href="https://latentwebdesign.com/demos/wye-main/"><b>Wye &amp; Main Plumbing</b></a>, drain and sewer cleaning (demo)</td>
 <td width="50%" valign="top"><a href="https://pagesteward.latentdev.de"><img src="docs/sites/pagesteward.jpg" alt="Home page of PageSteward"/></a><br><a href="https://pagesteward.latentdev.de"><b>PageSteward</b></a>, a Confluence app for stale pages</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://latentwebdesign.com/demos/wye-main/"><img src="docs/sites/wye-main.jpg" alt="Home page of Wye &amp; Main Plumbing"/></a><br><a href="https://latentwebdesign.com/demos/wye-main/"><b>Wye &amp; Main Plumbing</b></a>, drain and sewer cleaning (demo)</td>
+<td width="50%" valign="top"><a href="https://seatwarden.latentdev.de"><img src="docs/sites/seatwarden.jpg" alt="Home page of SeatWarden"/></a><br><a href="https://seatwarden.latentdev.de"><b>SeatWarden</b></a>, a Jira app for unused seats</td>
 <td width="50%" valign="top"><a href="https://latentwebdesign.com/demos/quarter-section/"><img src="docs/sites/quarter-section.jpg" alt="Home page of Quarter Section"/></a><br><a href="https://latentwebdesign.com/demos/quarter-section/"><b>Quarter Section</b></a>, heating and air (demo)</td>
 </tr>
 </table>
