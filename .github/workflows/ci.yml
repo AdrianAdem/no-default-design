@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: File structure, templates and cross-references
+        run: python tools/check_repo.py
+
+      - name: Flattener builds both variants
+        working-directory: no-default-design/skills/no-default-design
+        run: |
+          for mode in "" --core; do
+            python scripts/build_system_prompt.py $mode > /tmp/flattened.md
+            test -s /tmp/flattened.md
+          done
+
+      - name: Edge check tests
+        working-directory: no-default-design/skills/no-default-design/scripts
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python -m unittest test_edge_check
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Plugin and marketplace manifests validate
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          claude plugin validate --strict no-default-design
+          claude plugin validate --strict .
+
+  version-bump:
+    # Installed copies update only when the version changes.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plugin changes come with a version bump
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          if git diff --quiet FETCH_HEAD -- no-default-design; then
+            echo "no-default-design/ unchanged, no bump needed"
+            exit 0
+          fi
+          manifest=no-default-design/.claude-plugin/plugin.json
+          read_version='import json,sys; print(json.load(sys.stdin).get("version", "none"))'
+          old=$(git show "FETCH_HEAD:$manifest" 2>/dev/null | python3 -c "$read_version" 2>/dev/null || echo none)
+          new=$(python3 -c "$read_version" < "$manifest")
+          if [ "$old" = "$new" ]; then
+            echo "::error file=$manifest::no-default-design/ changed but the version is still $new."
+            exit 1
+          fi
+          echo "version $old -> $new"
