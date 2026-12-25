@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+system-prompt.md
+.env
+.env.*
+.DS_Store
