@@ -1,0 +1,14 @@
+{
+  "name": "no-default-design",
+  "description": "no-default-design: a design skill that makes a model offer four directions before code and checks the rendered page afterwards.",
+  "owner": {
+    "name": "Adrian Ademovic"
+  },
+  "plugins": [
+    {
+      "name": "no-default-design",
+      "source": "./no-default-design",
+      "description": "Website and app design with four directions before code, scripted layout checks and a screenshot-only review."
+    }
+  ]
+}

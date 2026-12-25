@@ -1,0 +1,14 @@
+{
+  "name": "no-default-design",
+  "displayName": "No Default Design",
+  "version": "0.1.0",
+  "description": "Website and app design with four directions before code, scripted layout checks and a screenshot-only review.",
+  "author": {
+    "name": "Adrian Ademovic",
+    "url": "https://github.com/AdrianAdem"
+  },
+  "homepage": "https://github.com/AdrianAdem/no-default-design",
+  "repository": "https://github.com/AdrianAdem/no-default-design",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "web-design", "agent-skills", "design-review"]
+}
